@@ -1,3 +1,4 @@
+// Fast Math Extension(fmx/fmathx) an inline header only math library for AVX and AVX-2
 #pragma once
 
 // #include <xmmintrin.h> // maybe not required
