@@ -63,9 +63,11 @@ class Mat2
             return (data[col][row]);
         }
         
+#if 0
         [[nodiscard]] constexpr float& operator*(const Mat2 a, const Mat2 b)
         {
         }
+#endif
 };
 
 } // namespace geom
