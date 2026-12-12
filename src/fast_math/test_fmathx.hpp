@@ -8,7 +8,7 @@ inline void test_128_min_max()
     __m128 val1 {_mm_setr_ps(1.0, 7.0f, 9.0f, 16.0f)};
     __m128 val2 {_mm_setr_ps(2.0, 5.0f, 10.0f, 14.0f)};
 
-    __m128 res_min {simd::min_128(val1, val2)};
+    __m128 res_min {fmx::min_128(val1, val2)};
 
     alignas(16) float out_min[4];
     _mm_store_ps(out_min, res_min);
@@ -20,7 +20,7 @@ inline void test_128_min_max()
     }
     std::println();
 
-    __m128 res_max {simd::max_128(val1, val2)};
+    __m128 res_max {fmx::max_128(val1, val2)};
 
     alignas(16) float out_max[4];
     _mm_store_ps(out_max, res_max);
@@ -38,7 +38,7 @@ inline void test_256_min_max()
     __m256 val1 {_mm256_setr_ps(1.0, 7.0f, 9.0f, 16.0f, 8.0f, 99.0f, 44.1f, 52.9f)};
     __m256 val2 {_mm256_setr_ps(2.0, 5.0f, 10.0f, 14.0f, 6.0f, 101.2f, 29.9f, 52.8f)};
 
-    __m256 res_min {simd::min_256(val1, val2)};
+    __m256 res_min {fmx::min_256(val1, val2)};
 
     alignas(32) float out_min[8];
     _mm256_store_ps(out_min, res_min);
@@ -50,7 +50,7 @@ inline void test_256_min_max()
     }
     std::println();
 
-    __m256 res_max {simd::max_256(val1, val2)};
+    __m256 res_max {fmx::max_256(val1, val2)};
 
     alignas(32) float out_max[8];
     _mm256_store_ps(out_max, res_max);
@@ -66,7 +66,7 @@ inline void test_256_min_max()
 inline void test_128_sqrt()
 {
     __m128 input {_mm_setr_ps(1.0f, 4.0f, 9.0f, 16.0f)};
-    __m128 result {simd::sqrt_128(input)};
+    __m128 result {fmx::sqrt_128(input)};
 
     alignas(16) float output[4];
     _mm_store_ps(output, result);
@@ -81,7 +81,7 @@ inline void test_128_sqrt()
 inline void test_256_sqrt()
 {
     __m256 input {_mm256_setr_ps(1.0f, 4.0f, 9.0f, 16.0f, 1.0f, 4.0f, 9.0f, 16.0f)};
-    __m256 result {simd::sqrt_256(input)};
+    __m256 result {fmx::sqrt_256(input)};
 
     alignas(32) float output[8];
     _mm256_store_ps(output, result);
@@ -98,7 +98,7 @@ inline void test_128f_vec_dot()
     alignas(16) constexpr float a[4] {8.0f, 16.0f, 32.0f, 40.0f};
     alignas(16) constexpr float b[4] {19.0f, 27.0f, 43.0f, 51.0f};
 
-    alignas(16) float result {simd::vector_dot_floats_128(a, b)};
+    alignas(16) float result {fmx::vector_dot_floats_128(a, b)};
     
     std::println("{} ", result);
 }
@@ -109,7 +109,7 @@ inline void test_256f_addition()
     alignas(32) constexpr float b[8] {19.0f, 27.0f, 43.0f, 51.0f, 59.0f, 67.0f, 75.0f, 83.0f};
     alignas(32) float result[8];
 
-    simd::add_floats_256(a, b, result);
+    fmx::add_floats_256(a, b, result);
 
     for (const float i : result)
     {
@@ -125,7 +125,7 @@ inline void test_256f_scalar_multiplication()
     const float scalar {100.0f};
 
     // causes core dumped, stack smashing error with GCC when array size is not known at compile time, no issues with Clang
-    simd::array_multiply_scalar_256(a, 8, scalar);
+    fmx::array_multiply_scalar_256(a, 8, scalar);
 
     for (const float i : a)
     {
@@ -133,7 +133,7 @@ inline void test_256f_scalar_multiplication()
     }
     std::println();
 
-    simd::array_multiply_scalar_256(b, 8, scalar);
+    fmx::array_multiply_scalar_256(b, 8, scalar);
 
     for (const float i : b)
     {
@@ -149,7 +149,7 @@ inline void test_256f_multiplication()
     alignas(32) float b[8] {8.0f, 16.0f, 32.0f, 40.0f, 48.0f, 56.0f, 64.0f, 72.0f};
     alignas(32) float result[8];
 
-    simd::multiply_floats_256(a, b, result);
+    fmx::multiply_floats_256(a, b, result);
 
     for (const float i : result)
     {
@@ -163,7 +163,7 @@ inline void test_128f_addition()
     alignas(16) float a[4] {88.0f, 1600.0f, 44.0f, 4000.49f};
     alignas(16) float b[4] {7.0f, 14.0f, 302.0f, 21.98f};
     alignas(16) float result[4];
-    simd::add_floats_128(a, b, result);
+    fmx::add_floats_128(a, b, result);
 
     for (const float i : result)
     {
@@ -179,7 +179,7 @@ inline void test_128f_multiplication()
     alignas(16) float b[4] {8.0f, 16.0f, 32.0f, 40.0f};
     alignas(16) float result[4];
 
-    simd::multiply_floats_128(a, b, result);
+    fmx::multiply_floats_128(a, b, result);
 
     for (const float i : result)
     {
@@ -208,7 +208,7 @@ inline void test_128f_multiplication()
 #if defined(__GNUC__) || defined(__clang__)
     __builtin_cpu_init();
 
-    fmt::print(fg(fmt::color::green), "=== Hardware SIMD Support ===\n");
+    fmt::print(fg(fmt::color::green), "=== Hardware fmx Support ===\n");
     fmt::print(fg(fmt::color::green), "SSE4.1:  {}\n", __builtin_cpu_supports("sse4.1"));
     fmt::print(fg(fmt::color::green), "SSE4.2:  {}\n", __builtin_cpu_supports("sse4.2"));
     fmt::print(fg(fmt::color::green), "AVX:     {}\n", __builtin_cpu_supports("avx"));
@@ -216,7 +216,7 @@ inline void test_128f_multiplication()
     fmt::print(fg(fmt::color::green), "AVX512F: {}\n", __builtin_cpu_supports("avx512f"));
 
 #else 
-    fmt::print(fg(fmt::color::red), "\n!!! Non-GCC/Clang compiler detected (SIMD check skipped) !!!\n");
+    fmt::print(fg(fmt::color::red), "\n!!! Non-GCC/Clang compiler detected (fmx check skipped) !!!\n");
 #endif
 }
 #endif

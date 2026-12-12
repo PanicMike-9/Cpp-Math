@@ -4,7 +4,7 @@
 #include <immintrin.h> // works for GCC, Clang and MSVC
 #include <cassert>
 
-namespace simd
+namespace fmx
 {
 
 // ---- SSE 128-bit Functions ----
@@ -238,5 +238,5 @@ namespace simd
     return a;
 }
 
-}// namespace simd
+}// namespace fmx
 
