@@ -83,7 +83,7 @@ g++ -Wall -Wextra -Wpedantic -std=c++23 test_vector3.cpp -o run && ./run
 ### Quick Test
 ``` C++
 #include <print>
-#include "simd_math.hpp"
+#include "fmathx.hpp"
 
 void test_256f_scalar_multiplication();
 void test_256f_multiplication();
@@ -101,7 +101,7 @@ void test_256f_scalar_multiplication()
     const float scalar {100.0f};
 
     // causes core dumped, stack smashing error with GCC when array size is not known at compile time, no issues with Clang
-    simd::array_multiply_scalar_256(a, 8, scalar);
+    fmx::array_multiply_scalar_256(a, 8, scalar);
 
     std::println("256-bit float 'a' array multiplication with const float scalar: {}", scalar);
     for (const float i : a)
@@ -110,7 +110,7 @@ void test_256f_scalar_multiplication()
     }
     std::println();
 
-    simd::array_multiply_scalar_256(b, 8, scalar);
+    fmx::array_multiply_scalar_256(b, 8, scalar);
 
     std::println("256-bit float 'b' array multiplication with const float scalar: {}", scalar);
     for (const float i : b)
@@ -127,7 +127,7 @@ void test_256f_multiplication()
     alignas(32) float b[8] {8.0f, 16.0f, 32.0f, 40.0f, 48.0f, 56.0f, 64.0f, 72.0f};
     alignas(32) float result[8];
 
-    simd::multiply_floats_256(a, b, result);
+    fmx::multiply_floats_256(a, b, result);
 
     std::println("256-bit float multiplication");
     for (const float i : result)
