@@ -1,6 +1,6 @@
 #pragma once
 
-#include "simd_math.hpp"
+#include "fmathx.hpp"
 #include <print>
 
 inline void test_128_min_max()

@@ -1,4 +1,5 @@
-#include "test_simd.hpp"
+#include <print>
+#include "test_fmathx.hpp"
 
 int main()
 {
