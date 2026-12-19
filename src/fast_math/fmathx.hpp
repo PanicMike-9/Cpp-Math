@@ -128,6 +128,12 @@ namespace fmx
     return a;
 }
 
+// solving sine for any given value using Taylor Polynomial(WIP)
+[[gnu::always_inline]] inline __m128 sin_128(__m128 a) noexcept
+{
+    return a;
+}
+
 // ---- AVX2 256-bit Functions ----
 
 [[gnu::always_inline]] inline void multiply_floats_256(const float a[8], const float b[8], float result[8]) noexcept
@@ -235,6 +241,12 @@ namespace fmx
 
 // no native cube root function available, must be done manually (_mm256_cbrt_ps provided by SVML, only available for Intel Compilers)
 [[gnu::always_inline]] inline __m256 cbrt_256(__m256 a) noexcept
+{
+    return a;
+}
+
+// solving sine for any given value using Taylor Polynomial(WIP)
+[[gnu::always_inline]] inline __m256 sin_256(__m256 a) noexcept
 {
     return a;
 }
