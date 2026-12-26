@@ -125,12 +125,20 @@ namespace fmx
 // no native cube root function available, must be done manually (_mm_cbrt_ps provided by SVML, only available for Intel Compilers)
 [[gnu::always_inline]] inline __m128 cbrt_128(__m128 a) noexcept
 {
+    // xn = xc - f(xc) / f'(xc)
     return a;
 }
 
 // solving sine for any given value using Taylor Polynomial(WIP)
 [[gnu::always_inline]] inline __m128 sin_128(__m128 a) noexcept
 {
+    // x - x^3/3! + x^5/5! - x^7/7! - ... going past x^7/7! will increase the precision
+    return a;
+}
+
+[[gnu::always_inline]] inline __m128 cos_128(__m128 a) noexcept
+{
+    // 1 - x^2/2! - x^4/4! + x^6/6! + ... going past x^6/6! will increase the precision
     return a;
 }
 
