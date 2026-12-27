@@ -3,6 +3,7 @@
 
 int main()
 {
+#if 0
     std::println("128-bit float addition");
     test_128f_addition();
 
@@ -26,4 +27,7 @@ int main()
 
     test_128_min_max();
     test_256_min_max();
+#endif
+
+    std::println("cbrt of 144: {}", test_scalar_cbrt(144.0f));
 }
