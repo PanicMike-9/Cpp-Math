@@ -3,6 +3,24 @@
 #include "fmathx.hpp"
 #include <print>
 
+inline float test_scalar_cbrt(float a)
+{
+    if (a == 0.0f)
+        return 0.0f;
+
+    const bool negative {a < 0.0f};
+    const float target {negative ? -a : a};
+
+    float y {target > 1.0f ? (target / 3.0f) : 1.0f};
+
+    for (int i {}; i < 12; ++i)
+    {
+        y = (2.0f * y + target / (y * y)) / 3.0f;
+    }
+
+    return negative ? -y : y;
+}
+
 inline void test_128_min_max()
 {
     __m128 val1 {_mm_setr_ps(1.0, 7.0f, 9.0f, 16.0f)};
