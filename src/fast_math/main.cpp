@@ -3,7 +3,7 @@
 
 int main()
 {
-#if 0
+#if 1
     std::println("128-bit float addition");
     test_128f_addition();
 
