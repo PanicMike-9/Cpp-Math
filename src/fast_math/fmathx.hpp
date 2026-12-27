@@ -115,17 +115,21 @@ namespace fmx
     return _mm_fmadd_ps(a, b, c);
 }
 
-#endif
+#else
 
 [[gnu::always_inline]] inline __m128 fmadd_128(__m128 a, __m128 b, __m128 c) noexcept
 {
     return _mm_add_ps(_mm_mul_ps(a, b), c);
 }
 
+#endif
+
+
 // no native cube root function available, must be done manually (_mm_cbrt_ps provided by SVML, only available for Intel Compilers)
 [[gnu::always_inline]] inline __m128 cbrt_128(__m128 a) noexcept
 {
     // xn = xc - f(xc) / f'(xc)
+    // writing a basic scalar version first
     return a;
 }
 
@@ -240,12 +244,15 @@ namespace fmx
     return _mm256_fmadd_ps(a, b, c);
 }
 
-#endif
+#else
 
 [[gnu::always_inline]] inline __m256 fmadd_256(__m256 a, __m256 b, __m256 c) noexcept
 {
     return _mm256_add_ps(_mm256_mul_ps(a, b), c);
 }
+
+#endif
+
 
 // no native cube root function available, must be done manually (_mm256_cbrt_ps provided by SVML, only available for Intel Compilers)
 [[gnu::always_inline]] inline __m256 cbrt_256(__m256 a) noexcept
