@@ -13,9 +13,26 @@ inline float test_scalar_cbrt(float a)
 
     float y {target > 1.0f ? (target / 3.0f) : 1.0f};
 
+#if 0
+    // 12 iteration approach, works for smaller cube roots
     for (int i {}; i < 12; ++i)
     {
         y = (2.0f * y + target / (y * y)) / 3.0f;
+    }
+#endif
+
+    while (true)
+    {
+        float next {(2.0f * y + target / (y * y)) / 3.0f};
+        
+        // using relative tolerance, checking how big the change is in percentage
+        if (std::abs(next - y) <= 1e-6f * next)
+        {
+            y = next;
+            break;
+        }
+
+        y = next;
     }
 
     return negative ? -y : y;
